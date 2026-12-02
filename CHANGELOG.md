@@ -1,3 +1,10 @@
+# [1.9.0](https://github.com/aseguragonzalez/ui/compare/v1.8.8...v1.9.0) (2026-12-02)
+
+
+### Features
+
+* add a SideNav for grouped section navigation with prefix-matched active items ([#245](https://github.com/aseguragonzalez/ui/issues/245)) ([3136562](https://github.com/aseguragonzalez/ui/commit/31365627f27175b6637eeeae9e4c34f0bfe2f31e))
+
 ## [1.8.8](https://github.com/aseguragonzalez/ui/compare/v1.8.7...v1.8.8) (2026-10-20)
 
 
