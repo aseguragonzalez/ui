@@ -1,0 +1,109 @@
+.sideNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-6);
+  min-width: 0;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.heading {
+  margin: 0;
+  padding: var(--ds-space-1) var(--ds-space-3);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-color-text-muted);
+  text-decoration: none;
+  border-radius: var(--ds-radius-md);
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-easing-default),
+    color var(--ds-duration-fast) var(--ds-easing-default);
+}
+
+.link:hover {
+  background-color: var(--ds-color-bg-subtle);
+  color: var(--ds-color-text-default);
+}
+
+.link:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+.linkActive,
+.linkActive:hover {
+  background-color: var(--ds-color-action-primary-subtle);
+  color: var(--ds-color-text-action);
+  font-weight: var(--ds-font-weight-semibold);
+  box-shadow: inset 3px 0 0 var(--ds-color-text-action);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chevron {
+  display: none;
+}
+
+.list {
+  width: 100%;
+  gap: var(--ds-space-4);
+}
+
+.list .link {
+  min-height: 2.75rem;
+  padding: var(--ds-space-3) var(--ds-space-4);
+  font-size: var(--ds-font-size-md);
+  border-radius: 0;
+  border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-default);
+}
+
+.list .chevron {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

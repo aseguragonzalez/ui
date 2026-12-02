@@ -135,7 +135,7 @@ Use `Heading` with the correct `level` prop to maintain a logical document outli
 <Heading level={2} size="4xl">Section title</Heading>
 ```
 
-Wrap main content areas in landmark elements (`<main>`, `<nav>`, `<aside>`, etc.) so screen reader users can jump between regions. `Navbar` renders a `<nav>` and `Sidebar` renders an `<aside>` automatically.
+Wrap main content areas in landmark elements (`<main>`, `<nav>`, `<aside>`, etc.) so screen reader users can jump between regions. `Navbar` and `SideNav` render a `<nav>` and `Sidebar` renders an `<aside>` automatically.
 
 ## Motion and animation
 
