@@ -122,6 +122,32 @@ describe('SideNav', () => {
       expect(current()).toHaveLength(0);
     });
 
+    it('marks a root href only on the root path', () => {
+      const withRoot: SideNavGroup[] = [
+        {
+          key: 'g',
+          items: [
+            { key: 'home', label: 'Home', href: '/' },
+            { key: 'security', label: 'Security', href: '/settings/security' },
+          ],
+        },
+      ];
+      const { rerender } = render(<SideNav groups={withRoot} activePath="/" />);
+      expect(current()).toEqual([screen.getByRole('link', { name: 'Home' })]);
+      rerender(<SideNav groups={withRoot} activePath="/inbox" />);
+      expect(current()).toHaveLength(0);
+      rerender(<SideNav groups={withRoot} activePath="/settings/security" />);
+      expect(current()).toEqual([screen.getByRole('link', { name: 'Security' })]);
+    });
+
+    it('labels a group list when its key has whitespace', () => {
+      const spaced: SideNavGroup[] = [
+        { key: 'my group', heading: 'Personal', items: [{ key: 'p', label: 'Profile', href: '/p' }] },
+      ];
+      render(<SideNav groups={spaced} />);
+      expect(screen.getByRole('list', { name: 'Personal' })).toBeInTheDocument();
+    });
+
     it('marks only the longest matching href', () => {
       const nested: SideNavGroup[] = [
         {

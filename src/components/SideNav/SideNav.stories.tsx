@@ -84,4 +84,10 @@ export const WithRouterLink: Story = {
       <SideNav {...args} />
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const members = canvas.getByRole('link', { name: 'Members' });
+    await expect(members).toHaveAttribute('aria-current', 'page');
+    await expect(members).toHaveAttribute('data-router-link');
+  },
 };

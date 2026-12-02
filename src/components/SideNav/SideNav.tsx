@@ -52,7 +52,7 @@ const findActiveKey = (
   for (const group of groups) {
     for (const item of group.items) {
       const href = normalize(item.href);
-      const matches = path === href || (match === 'prefix' && path.startsWith(`${href}/`));
+      const matches = path === href || (match === 'prefix' && href !== '' && path.startsWith(`${href}/`));
       if (matches && (!best || href.length > best.length)) {
         best = { key: `${group.key}\u0000${item.key}`, length: href.length };
       }
@@ -95,8 +95,8 @@ const SideNav = forwardRef<HTMLElement, SideNavProps>(
 
     return (
       <nav ref={ref} {...rest} aria-label={ariaLabel} className={classes}>
-        {groups.map((group) => {
-          const headingId = group.heading ? `${baseId}-${group.key}` : undefined;
+        {groups.map((group, index) => {
+          const headingId = group.heading ? `${baseId}-heading-${index}` : undefined;
           return (
             <div key={group.key} className={styles.group}>
               {group.heading && (
