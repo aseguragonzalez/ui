@@ -178,6 +178,12 @@ export type { NavbarProps, NavItem } from './components/Navbar/Navbar';
 
 export { Sidebar } from './components/Sidebar/Sidebar';
 export type { SidebarProps, SidebarItem } from './components/Sidebar/Sidebar';
+export { SideNav } from './components/SideNav/SideNav';
+export type {
+  SideNavProps,
+  SideNavItem,
+  SideNavGroup,
+} from './components/SideNav/SideNav';
 export type { LinkComponent, LinkComponentProps } from './primitives/Link/LinkComponent';
 
 export { DataTable } from './components/DataTable/DataTable';

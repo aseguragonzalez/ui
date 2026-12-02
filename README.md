@@ -52,7 +52,7 @@ function ContactForm() {
 
 **Composites** — primitives combined with `Label`, `Hint`, and `ErrorMessage` for complete, accessible form fields: `TextField`, `TextAreaField`, `CheckboxField`, `CheckboxGroup`, `SelectField`, `RadioGroup`, `ToggleField`, `PasswordField`, `DateField`, and more.
 
-**Layout** — `Navbar`, `Sidebar`, `Breadcrumb`.
+**Layout** — `Navbar`, `Sidebar`, `SideNav`, `Breadcrumb`.
 
 **Charts** — `BarChart`, `LineChart`, `DonutChart`, `ScatterPlot`, `RadarChart`.
 
