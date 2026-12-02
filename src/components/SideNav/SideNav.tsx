@@ -38,7 +38,9 @@ export interface SideNavProps extends Omit<React.ComponentPropsWithoutRef<'nav'>
 const normalize = (path: string): string => {
   const end = path.search(/[?#]/);
   const bare = end === -1 ? path : path.slice(0, end);
-  return bare.replace(/\/+$/, '');
+  let length = bare.length;
+  while (length > 0 && bare[length - 1] === '/') length -= 1;
+  return bare.slice(0, length);
 };
 
 const findActiveKey = (
