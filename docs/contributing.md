@@ -18,7 +18,7 @@ devcontainer exec --workspace-folder . npm run dev   # Storybook → http://loca
 | `npm run dev` | Storybook dev server on port 6006 |
 | `npm test` | Run unit + axe tests (Vitest) |
 | `npm run test:watch` | Watch mode |
-| `npm run test:storybook` | Run Storybook interaction tests |
+| `npm run test:storybook` | Run Storybook interaction tests (Chromium; CI runs them on pull requests) |
 | `npm run test:all` | All test projects |
 | `npm run test:coverage` | Coverage report |
 | `npm run build` | Generate `dist/` (ESM + CJS + CSS) |
