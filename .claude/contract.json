@@ -28,7 +28,7 @@
     "quirks": [
       "The devcontainer's postCreateCommand already runs npm ci and installs Playwright's Chromium, which the browser gate needs.",
       "There is no format or separate typecheck script: tsc -b runs inside npm run build, and npm run types:css must run after a CSS Module class is added or removed.",
-      "The required check 'quality / Lint, test and build' also runs npm run audit (audit-ci with audit-ci.jsonc's allowlist) and npm run test:coverage; CI never runs npm run test:storybook.",
+      "The required check 'quality / Lint, test and build' also runs npm run audit (audit-ci with audit-ci.jsonc's allowlist) and npm run test:coverage; the required check 'Storybook browser tests' runs npm run test:storybook in Chromium.",
       "main only accepts squash merges with linear history, resolved review threads and a code owner's approval (.github/CODEOWNERS), and CodeQL code scanning with no security alert of high severity or more and no error or warning alert.",
       "semantic-release publishes to npm only when the commits pushed to main include a feat, fix, perf or breaking change (fix and perf scoped deps or deps-dev excluded, .releaserc.json), and then commits 'chore: release <version> [skip ci]'; a chore: or docs: merge publishes nothing and its issue waits for the next release.",
       "Never bump the version in package.json in a pull request (CONTRIBUTING.md#versioning).",
@@ -37,6 +37,7 @@
     ],
     "requiredChecks": [
       "quality / Lint, test and build",
+      "Storybook browser tests",
       "Conventional Commits"
     ],
     "signedCommits": true
