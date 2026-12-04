@@ -46,6 +46,9 @@ updates:
       - dependency-name: react-dom
       - dependency-name: "@types/react"
       - dependency-name: "@types/react-dom"
+      # semantic-release 26 needs Node.js 26 and pre-release npm plugins; the release job runs Node.js 22 (#231)
+      - dependency-name: semantic-release
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
