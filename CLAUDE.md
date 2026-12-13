@@ -34,6 +34,16 @@ npm run types:css                             # Regenerate CSS Module .d.ts file
 
 Run `types:css` whenever a CSS Module class name is added or removed — TypeScript will error until the `.d.ts` is regenerated.
 
+## Shipped docs and commit types
+
+`package.json` `files` publishes `docs/*.md` (except `contributing.md`), `docs/patterns/` and `docs/examples/` (except the test), so consumers and the Claude Code plugin read the docs of the version they installed. `docs/examples/` imports `@aseguragonzalez/ui` like a consumer: `tsconfig.docs.json` (part of `tsc -b` in `npm run build`) and a Vitest alias resolve it to `src/index.ts`. When a component's API changes, update the docs and examples in the same PR.
+
+semantic-release releases only on `feat`, `fix`, `perf` or a breaking change (`.releaserc.json`), so the PR title type has to match what ships:
+
+- `fix:` for changes to shipped docs or examples, so they reach npm.
+- `docs:` for `README.md`, `CLAUDE.md`, `CONTRIBUTING.md` and `docs/contributing.md`. npm always packs the README, but a README-only change waits for the next release.
+- `chore:` for `.claude/` and tooling.
+
 ## Architecture
 
 ### Layer hierarchy
@@ -75,7 +85,7 @@ Two layers in `src/tokens/tokens.css`:
 1. **Primitive scale** (`--ds-palette-*`, `--ds-space-*`, `--ds-font-size-*`, etc.) — raw values that components never reference directly.
 2. **Semantic tokens** (`--ds-color-action-primary`, `--ds-color-input-border`, etc.) — map to primitives and are the only tokens components use.
 
-Consumers override semantic tokens in `:root` (after importing the stylesheet) to theme the entire library. Overriding primitive scale tokens has no effect on components.
+Consumers override semantic tokens in `:root` (after importing the stylesheet) to theme the entire library. Overriding a palette token also reaches components through the semantic tokens mapped to it, but the dark theme maps differently, so the docs steer consumers to semantic tokens.
 
 Document-level rules (box-sizing, body typography, the reduced-motion override) live in `src/tokens/base.css`, not `tokens.css`, so the published `./tokens.css` subpath stays custom properties only. Both are pulled in by `src/styles.css` (a single import in `src/index.ts`, to work around a Vite bug with consecutive CSS imports in the CJS output) and bundled into `dist/index.css`.
 
@@ -86,7 +96,7 @@ Class names are typed. After editing any `.module.css` file, run `npm run types:
 ### Test setup
 
 Two Vitest projects defined in `vite.config.ts`:
-- **unit** — jsdom environment, runs `*.test.tsx` files
+- **unit** — jsdom environment, runs `src/**/*.test.tsx` and `docs/examples/examples.test.tsx` (every shipped example renders and passes axe)
 - **storybook** — Playwright/Chromium, runs Storybook interaction tests
 
 `src/test/setup.ts` configures jest-axe with color-contrast checks enabled. Every component test suite must include an axe audit for each significant state. Axe runs in `error` mode — violations fail the suite, they do not warn.

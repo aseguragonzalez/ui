@@ -52,12 +52,14 @@ export default defineConfig({
       },
       {
         extends: true,
+        // docs/examples import the package by name, as a consumer does.
+        resolve: { alias: { '@aseguragonzalez/ui': resolve(__dirname, 'src/index.ts') } },
         test: {
           name: 'unit',
           environment: 'jsdom',
           globals: true,
           setupFiles: ['./src/test/setup.ts'],
-          include: ['src/**/*.test.{ts,tsx}'],
+          include: ['src/**/*.test.{ts,tsx}', 'docs/examples/**/*.test.tsx'],
           exclude: ['src/**/*.stories.test.{ts,tsx}'],
         },
       },

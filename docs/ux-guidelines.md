@@ -159,7 +159,7 @@ Use `Tooltip` for supplementary information that is not critical to completing t
 ```tsx
 // Good — supplementary context
 <Tooltip content="Appears in search results and browser tabs" placement="top">
-  <Label>Page title</Label>
+  <Button variant="ghost" size="sm" aria-label="About the page title">?</Button>
 </Tooltip>
 
 // Bad — required for the user to understand what to do
@@ -170,7 +170,7 @@ Use `Tooltip` for supplementary information that is not critical to completing t
 <TextField label="Verification code" hint="Enter the 6-digit code from your authenticator app." />
 ```
 
-Keep tooltip content short — one sentence maximum. Do not put interactive elements (links, buttons) inside a tooltip.
+The child must be a single focusable element that forwards its ref (a `Button`, a `Link`, an input), or keyboard users never see the tooltip. Keep tooltip content short — one sentence maximum. Do not put interactive elements (links, buttons) inside a tooltip.
 
 ---
 
@@ -194,6 +194,6 @@ Show a summary or empty state component when there are no rows — never an empt
 
 ### Charts
 
-Every chart needs a title and axis labels. Do not rely on color alone to distinguish series — use labels, patterns, or direct annotation. The default chart palette (`--ds-chart-1` through `--ds-chart-6`) is designed to be distinguishable, but test with a color-blindness simulator for critical use cases.
+Every chart needs a descriptive `title`; label the axes through the data labels (and `xLabel`/`yLabel` on `ScatterPlot`). Do not rely on color alone to distinguish series — use labels, patterns, or direct annotation. The default chart palette (`--ds-chart-1` through `--ds-chart-6`) is designed to be distinguishable, but test with a color-blindness simulator for critical use cases.
 
 Prefer `BarChart` for comparisons, `LineChart` for trends over time, `DonutChart` for part-to-whole relationships (with fewer than 6 segments), `RadarChart` for multivariate comparisons across a small set of entities.

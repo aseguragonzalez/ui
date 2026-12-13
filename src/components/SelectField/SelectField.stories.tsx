@@ -27,6 +27,8 @@ const meta: Meta<typeof SelectField> = {
     label: 'Country of residence',
     name: 'country',
     placeholder: 'Select a country',
+    // Without defaultValue="" the browser selects the first option instead of the placeholder.
+    defaultValue: '',
     options: COUNTRY_OPTIONS,
     size: 'md',
     required: false,
@@ -58,16 +60,16 @@ export const Disabled: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', maxWidth: '400px' }}>
-      <SelectField label="Small" name="sm" size="sm" options={COUNTRY_OPTIONS} placeholder="Select..." />
-      <SelectField label="Medium" name="md" size="md" options={COUNTRY_OPTIONS} placeholder="Select..." />
-      <SelectField label="Large" name="lg" size="lg" options={COUNTRY_OPTIONS} placeholder="Select..." />
+      <SelectField label="Small" name="sm" size="sm" options={COUNTRY_OPTIONS} placeholder="Select..." defaultValue="" />
+      <SelectField label="Medium" name="md" size="md" options={COUNTRY_OPTIONS} placeholder="Select..." defaultValue="" />
+      <SelectField label="Large" name="lg" size="lg" options={COUNTRY_OPTIONS} placeholder="Select..." defaultValue="" />
     </div>
   ),
 };
 
 export const ChildrenAPI: Story = {
   render: () => (
-    <SelectField label="Category" name="category" placeholder="Select a category">
+    <SelectField label="Category" name="category" placeholder="Select a category" defaultValue="">
       <optgroup label="Technology">
         <option value="frontend">Frontend</option>
         <option value="backend">Backend</option>

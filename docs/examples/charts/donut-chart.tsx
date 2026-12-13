@@ -1,8 +1,8 @@
 import { DonutChart, type DonutSegment } from '@aseguragonzalez/ui';
 
 const SEGMENTS: DonutSegment[] = [
-  { label: 'Orgánico', value: 4820 },
-  { label: 'Directo', value: 2310 },
+  { label: 'Organic', value: 4820 },
+  { label: 'Direct', value: 2310 },
   { label: 'Referral', value: 1540 },
   { label: 'Email', value: 980 },
   { label: 'Social', value: 750 },
@@ -13,10 +13,10 @@ const total = SEGMENTS.reduce((s, d) => s + d.value, 0);
 export function TrafficSourcesChart() {
   return (
     <DonutChart
-      title="Fuentes de tráfico — últimos 30 días"
+      title="Traffic sources, last 30 days"
       segments={SEGMENTS}
-      centerLabel={total.toLocaleString('es-ES')}
-      centerSubLabel="visitas"
+      centerLabel={total.toLocaleString('en-US')}
+      centerSubLabel="visits"
     />
   );
 }
@@ -25,7 +25,7 @@ export function TrafficSourcesChart() {
 export function PlanDistributionChart() {
   return (
     <DonutChart
-      title="Distribución de planes activos"
+      title="Active plans"
       segments={[
         { label: 'Free', value: 1200 },
         { label: 'Pro', value: 340 },
