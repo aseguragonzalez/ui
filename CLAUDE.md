@@ -42,7 +42,7 @@ semantic-release releases only on `feat`, `fix`, `perf` or a breaking change (`.
 
 - `fix:` for changes to shipped docs or examples, so they reach npm.
 - `docs:` for `README.md`, `CLAUDE.md`, `CONTRIBUTING.md` and `docs/contributing.md`. npm always packs the README, but a README-only change waits for the next release.
-- `chore:` for `.claude/` and tooling.
+- `chore:` for `.claude/`, tooling, and the Claude Code plugin (`.claude-plugin/`, `claude-plugin/`), which installs from GitHub, not npm. Bump `claude-plugin/.claude-plugin/plugin.json` `version` whenever its skill changes: installed plugins are cached by version.
 
 ## Architecture
 
