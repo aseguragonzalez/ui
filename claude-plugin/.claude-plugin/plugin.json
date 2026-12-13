@@ -1,5 +1,5 @@
 {
-  "name": "aseguragonzalez-ui",
+  "name": "ui",
   "version": "0.1.0",
   "description": "Points Claude to the @aseguragonzalez/ui guides and examples shipped in node_modules when it builds React UI with the design system",
   "author": {

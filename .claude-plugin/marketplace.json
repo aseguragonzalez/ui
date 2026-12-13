@@ -1,5 +1,5 @@
 {
-  "name": "aseguragonzalez-ui",
+  "name": "ui",
   "owner": {
     "name": "aseguragonzalez"
   },
@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "aseguragonzalez-ui",
+      "name": "ui",
       "source": "./claude-plugin",
       "description": "Points Claude to the @aseguragonzalez/ui guides and examples shipped in node_modules when it builds React UI with the design system"
     }

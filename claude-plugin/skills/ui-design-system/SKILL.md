@@ -22,7 +22,7 @@ node_modules/@aseguragonzalez/ui/
                                     (layer: primitives, components or patterns)
 ```
 
-If `docs/` is missing there, the installed version predates shipped docs: read them at
+If `docs/` is missing there, the installed version predates 1.9.1, the first with shipped docs: read them at
 https://github.com/aseguragonzalez/ui/tree/main/docs, or suggest upgrading the package.
 
 When the repository has no UI yet, start from `docs/getting-started.md` (entry point with the stylesheet import and
