@@ -1,3 +1,10 @@
+## [1.9.1](https://github.com/aseguragonzalez/ui/compare/v1.9.0...v1.9.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* align the docs with the components and ship them in the npm package ([#266](https://github.com/aseguragonzalez/ui/issues/266)) ([691cf4a](https://github.com/aseguragonzalez/ui/commit/691cf4abb498007b5e613af3491ab180b266b5c9)), closes [#264](https://github.com/aseguragonzalez/ui/issues/264) [#265](https://github.com/aseguragonzalez/ui/issues/265)
+
 # [1.9.0](https://github.com/aseguragonzalez/ui/compare/v1.8.8...v1.9.0) (2026-12-02)
 
 
