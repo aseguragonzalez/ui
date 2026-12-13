@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.339",
+  "startedAt": "2026-12-13T15:35:43.343Z",
+  "durationSeconds": 0,
+  "costUsd": 0,
+  "partial": true,
+  "partialReason": "cost_ceiling",
+  "suite": {
+    "root": "/Users/alfonsosegura/Code/worktrees/ui-plugin/claude-plugin",
+    "ablation": "with-without",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aseguragonzalez-ui",
+        "version": "0.1.0",
+        "path": "/Users/alfonsosegura/Code/worktrees/ui-plugin/claude-plugin"
+      }
+    ]
+  },
+  "cases": [],
+  "aggregates": {
+    "casesTotal": 0,
+    "casesPassed": 0,
+    "overallScore": 0,
+    "overallPassRate": 0
+  }
+}
