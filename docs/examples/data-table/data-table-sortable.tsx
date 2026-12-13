@@ -32,24 +32,25 @@ const COLUMNS: TableColumn<OrderRow>[] = [
 
 export type FetchOrders = (sort: { sortKey: string; sortDirection: SortDirection }) => Promise<OrderRow[]>;
 
-// Controlled sort: the server sorts, so the table shows `data` in the order it receives it.
+// Controlled sort: the server sorts, so the table shows `data` in the order it receives it. The Spinner replaces the
+// table only on the first load; while a re-sort loads, the table stays mounted so the sort button keeps the focus and
+// the table's sort announcement is read.
 export function OrdersTable({ fetchOrders }: { fetchOrders: FetchOrders }) {
-  const [orders, setOrders] = useState<OrderRow[]>([]);
+  const [orders, setOrders] = useState<OrderRow[] | null>(null);
   const [sortKey, setSortKey] = useState('date');
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let current = true;
-    fetchOrders({ sortKey, sortDirection })
-      .then((rows) => current && setOrders(rows))
-      .finally(() => current && setLoading(false));
+    fetchOrders({ sortKey, sortDirection }).then((rows) => {
+      if (current) setOrders(rows);
+    });
     return () => {
       current = false;
     };
   }, [fetchOrders, sortKey, sortDirection]);
 
-  if (loading) {
+  if (orders === null) {
     return <Spinner size="lg" label="Loading orders" />;
   }
 
@@ -62,7 +63,6 @@ export function OrdersTable({ fetchOrders }: { fetchOrders: FetchOrders }) {
       sortKey={sortKey}
       sortDirection={sortDirection}
       onSort={(key, direction) => {
-        setLoading(true);
         setSortKey(key);
         setSortDirection(direction);
       }}

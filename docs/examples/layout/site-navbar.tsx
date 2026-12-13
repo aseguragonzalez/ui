@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useSyncExternalStore, type ReactNode } from 'react';
 import { AppShell, Button, Navbar, PageLayout, type NavItem } from '@aseguragonzalez/ui';
 
 const Wordmark = () => <span style={{ fontWeight: 700, fontSize: '1.1rem', letterSpacing: '-0.02em' }}>Acme</span>;
@@ -10,23 +10,47 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'blog', label: 'Blog', href: '/blog' },
 ];
 
-// Content site: top navigation only. Below 768px the items move into the Navbar's menu, but `actions` are hidden,
-// so anything only reachable from `actions` needs another way in on mobile (here, the hero's call to action).
+// Shown in `actions` on desktop. Navbar hides `actions` below 768px, so on mobile they become menu items instead.
+const ACCOUNT_ITEMS: NavItem[] = [
+  { key: 'sign-in', label: 'Sign in', href: '/sign-in' },
+  { key: 'sign-up', label: 'Start free', href: '/sign-up' },
+];
+
+const MOBILE = '(max-width: 767px)';
+function useIsMobile() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(MOBILE);
+      query.addEventListener('change', onChange);
+      return () => query.removeEventListener('change', onChange);
+    },
+    () => window.matchMedia(MOBILE).matches,
+    () => false,
+  );
+}
+
+// Content site: top navigation only.
 export function SiteLayout({ children }: { children: ReactNode }) {
+  const isMobile = useIsMobile();
+
+  const actions = (
+    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+      <Button variant="ghost" size="sm" onClick={() => window.location.assign('/sign-in')}>
+        Sign in
+      </Button>
+      <Button size="sm" onClick={() => window.location.assign('/sign-up')}>
+        Start free
+      </Button>
+    </div>
+  );
+
   return (
     <AppShell
       navbar={
         <Navbar
           brand={<Wordmark />}
-          items={NAV_ITEMS}
-          actions={
-            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-              <Button variant="ghost" size="sm">
-                Sign in
-              </Button>
-              <Button size="sm">Start free</Button>
-            </div>
-          }
+          items={isMobile ? [...NAV_ITEMS, ...ACCOUNT_ITEMS] : NAV_ITEMS}
+          actions={isMobile ? undefined : actions}
           aria-label="Site"
         />
       }

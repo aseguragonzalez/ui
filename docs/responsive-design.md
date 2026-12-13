@@ -35,7 +35,7 @@ Below 768px (`md`) both components change:
 
 - `Sidebar` becomes a drawer that only opens through `isMobileOpen`. Share that state with the `Navbar`
   (`isMobileOpen`/`onMobileOpenChange` on both) so the Navbar's menu button opens it.
-- `Navbar` moves its `items` into its menu and hides `actions`; put mobile actions in the Sidebar's `footer`.
+- `Navbar` moves its `items` into its menu and hides `actions`; put mobile actions in the Sidebar's `footer`, or, without a Sidebar, add them to `items` on mobile (`examples/layout/site-navbar.tsx`).
 
 [Layout and navigation](patterns/layout.md) and [`examples/layout/app-shell.tsx`](examples/layout/app-shell.tsx)
 show the wiring. For section navigation inside a page, `SideNav` with `layout="list"` renders a full-width index

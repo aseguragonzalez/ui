@@ -78,8 +78,13 @@ describe('docs/examples', () => {
     const cells = screen.getAllByRole('row').slice(1).map((row) => row.firstChild?.textContent);
     expect(cells).toEqual(['B-2', 'A-1']);
 
-    await userEvent.click(screen.getByRole('button', { name: /customer/i }));
+    const sortButton = screen.getByRole('button', { name: /customer/i });
+    await userEvent.click(sortButton);
     expect(fetchOrders).toHaveBeenLastCalledWith({ sortKey: 'customer', sortDirection: 'asc' });
+    // The table stays mounted while the re-sort loads: focus stays on the button and the sort is announced.
+    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(sortButton).toHaveFocus();
+    expect(screen.getByRole('status')).toHaveTextContent('Table sorted by Customer, ascending.');
   });
 
   it('app layout marks the current route', () => {

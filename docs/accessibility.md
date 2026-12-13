@@ -129,7 +129,7 @@ Use `Heading` with the correct `level` prop to maintain a logical document outli
 
 ```tsx
 // Visually large but semantically h2 in the document outline
-<Heading level={2} size="4xl">Section title</Heading>
+<Heading level={2} size="xl">Section title</Heading>
 ```
 
 Wrap content areas in landmark elements (`<main>`, `<nav>`, `<aside>`, etc.) so screen reader users can jump between regions. `AppShell` renders `<main>` (and `<footer>` for its `footer`), `Navbar` a `<header>` with a `<nav>`, `Sidebar` an `<aside>` with a `<nav>`, and `SideNav` and `Breadcrumb` a `<nav>`.

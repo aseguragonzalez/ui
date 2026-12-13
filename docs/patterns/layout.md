@@ -61,7 +61,7 @@ Below 768px:
   own to open it**. Control it with `isMobileOpen`/`onMobileOpenChange` and pass the same state to the `Navbar`,
   whose menu button then opens the drawer, as the app-shell example does.
 - `Navbar` hides `items` behind its menu button and **hides `actions`**. Move anything in `actions` (sign out,
-  account) somewhere reachable on mobile, such as the `Sidebar` `footer`.
+  account) somewhere reachable on mobile, such as the `Sidebar` `footer` (app-shell example) or, with no Sidebar, extra `items` on mobile (site-navbar example).
 
 On desktop, `Sidebar` collapses to an icon rail with its own button; `defaultCollapsed` or
 `isCollapsed`/`onCollapsedChange` set that state.
