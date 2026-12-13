@@ -1,0 +1,11 @@
+{
+  "name": "ui",
+  "version": "0.1.0",
+  "description": "Points Claude to the @aseguragonzalez/ui guides and examples shipped in node_modules when it builds React UI with the design system",
+  "author": {
+    "name": "aseguragonzalez"
+  },
+  "homepage": "https://github.com/aseguragonzalez/ui",
+  "repository": "https://github.com/aseguragonzalez/ui",
+  "license": "MIT"
+}

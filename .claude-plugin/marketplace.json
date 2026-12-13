@@ -1,0 +1,16 @@
+{
+  "name": "ui",
+  "owner": {
+    "name": "aseguragonzalez"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for projects built on @aseguragonzalez/ui"
+  },
+  "plugins": [
+    {
+      "name": "ui",
+      "source": "./claude-plugin",
+      "description": "Points Claude to the @aseguragonzalez/ui guides and examples shipped in node_modules when it builds React UI with the design system"
+    }
+  ]
+}

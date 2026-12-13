@@ -30,6 +30,33 @@ function App() {
 }
 ```
 
+## Claude Code plugin
+
+This repository is also a Claude Code plugin marketplace. Its `ui` plugin adds a skill that tells Claude which of the guides, examples and type declarations shipped in `node_modules/@aseguragonzalez/ui` to read when it builds forms, page shells, tables, charts or feedback, including in a repository with no UI yet.
+
+A product repository declares it in its committed `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "ui": {
+      "source": { "source": "github", "repo": "aseguragonzalez/ui" }
+    }
+  },
+  "enabledPlugins": {
+    "ui@ui": true
+  }
+}
+```
+
+The settings apply once the folder is trusted. Each clone installs the plugin once:
+
+```bash
+claude plugin install ui@ui --scope project
+```
+
+The skill reads the docs from the installed package, so they match the version the repository depends on. Its eval suite is in `claude-plugin/evals/` (`claude plugin eval ./claude-plugin --scaffold --allow-tools Write Edit`; it runs each case with and without the plugin).
+
 ## Usage
 
 ```tsx

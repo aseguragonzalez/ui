@@ -26,3 +26,6 @@ coverage
 
 *storybook.log
 storybook-static
+
+# claude plugin eval output (local runs)
+claude-plugin/evals/results/
