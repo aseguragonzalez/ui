@@ -56,8 +56,9 @@ pattern. When it already has UI, follow its conventions first and use the docs f
   start controlled state at `''`.
 - `Button` has no default `type`; inside a form, every button that doesn't submit needs `type="button"`.
 - Below 768px `Sidebar` opens only through `isMobileOpen` (it has no open button) and `Navbar` hides `actions`. Share
-  `isMobileOpen`/`onMobileOpenChange` between them and move mobile actions into the Sidebar's `footer`, as
-  `examples/layout/app-shell.tsx` does.
+  `isMobileOpen`/`onMobileOpenChange` between them and move mobile actions into the Sidebar's `footer`
+  (`examples/layout/app-shell.tsx`); with no Sidebar, add them to the Navbar's `items` on mobile
+  (`examples/layout/site-navbar.tsx`).
 - Navigation components render plain `<a>` elements; in a single-page app pass `linkComponent` with an adapter over
   the router's link (`patterns/layout.md`).
 - A `DataTable` row `interface` must `extend Record<string, unknown>`; pass `rowKey`.
