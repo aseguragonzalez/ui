@@ -36,7 +36,12 @@
     "./index.css": "./dist/index.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "docs/*.md",
+    "!docs/contributing.md",
+    "docs/patterns",
+    "docs/examples",
+    "!docs/examples/**/*.test.tsx"
   ],
   "sideEffects": [
     "**/*.css"

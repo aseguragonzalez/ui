@@ -33,13 +33,13 @@ function App() {
 ## Usage
 
 ```tsx
-import { Button, TextField } from '@aseguragonzalez/ui';
+import { Button, EmailField, TextField } from '@aseguragonzalez/ui';
 
 function ContactForm() {
   return (
     <form>
       <TextField label="Name" placeholder="Your name" required />
-      <TextField label="Email" type="email" />
+      <EmailField label="Email" />
       <Button variant="primary" type="submit">Send</Button>
     </form>
   );
@@ -52,7 +52,9 @@ function ContactForm() {
 
 **Composites** — primitives combined with `Label`, `Hint`, and `ErrorMessage` for complete, accessible form fields: `TextField`, `TextAreaField`, `CheckboxField`, `CheckboxGroup`, `SelectField`, `RadioGroup`, `ToggleField`, `PasswordField`, `DateField`, and more.
 
-**Layout** — `Navbar`, `Sidebar`, `SideNav`, `Breadcrumb`.
+**Layout** — `AppShell`, `PageLayout`, `Navbar`, `Sidebar`, `SideNav`, `Breadcrumb`, `Stack`, `Grid`, `Container`, `Section`, `Card`, `Banner`, `Carousel`, and the `AuthLayout` pattern.
+
+**Theme** — `ThemeProvider` and `useTheme` for a persisted light/dark/system choice.
 
 **Charts** — `BarChart`, `LineChart`, `DonutChart`, `ScatterPlot`, `RadarChart`.
 
@@ -77,11 +79,14 @@ See [docs/theming.md](docs/theming.md) for the full token reference.
 | Guide | Description |
 |---|---|
 | [Getting started](docs/getting-started.md) | Installation, setup, first component |
+| [Forms](docs/patterns/forms.md), [Layout](docs/patterns/layout.md), [Data table](docs/patterns/data-table.md), [Charts](docs/patterns/charts.md), [Feedback](docs/patterns/feedback.md) | One guide per kind of UI, with examples in [docs/examples](docs/examples) |
 | [Theming](docs/theming.md) | Customize with CSS Custom Properties |
 | [Accessibility](docs/accessibility.md) | WCAG 2.1 AA best practices |
 | [Responsive design](docs/responsive-design.md) | Breakpoints, layout, mobile patterns |
 | [UX guidelines](docs/ux-guidelines.md) | Forms, feedback, modals, tooltips |
-| [Contributing](docs/contributing.md) | Architecture, scripts, adding components |
+| [Contributing](docs/contributing.md) | Architecture, scripts, adding components (not in the npm package) |
+
+The npm package ships these guides and examples: they are in `node_modules/@aseguragonzalez/ui/docs/`, matching the installed version.
 
 ## Storybook
 

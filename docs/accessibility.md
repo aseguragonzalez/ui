@@ -73,19 +73,19 @@ All interactive components support full keyboard navigation:
 | Component | Keys |
 |---|---|
 | `Button`, form inputs | `Tab` / `Shift+Tab` to move focus |
-| `Tabs` | `Arrow Left` / `Arrow Right` to switch tabs, `Tab` to enter panel |
+| `Tabs` | `Arrow Left` / `Arrow Right` to move between tabs, `Home` / `End` for the first and last, `Tab` to enter the panel |
 | `Modal` | Focus is trapped inside; `Escape` closes; focus returns to the trigger on close |
-| `Tooltip` | Appears on focus and hover; does not trap focus |
+| `Tooltip` | Appears on focus and hover of its child, which must be focusable; does not trap focus |
 | `Select` | Native browser keyboard support (arrow keys, type to jump) |
-| `RadioGroup` | `Arrow Up` / `Arrow Down` to select options |
+| `RadioGroup` | Arrow keys to move the selection (native radio buttons) |
 
-Do not suppress the default focus outline. The design system's focus ring (`--ds-focus-ring-*` tokens) is visible and meets 3:1 contrast ratio against all surfaces.
+Do not suppress the focus outline. Interactive components draw a `:focus-visible` ring from the `--ds-focus-ring-*` tokens; if you override `--ds-color-action-focus-ring`, check it still reaches 3:1 against your surfaces.
 
 ## Focus management
 
 ### Modal
 
-`Modal` traps focus inside while open and restores it to the element that opened the dialog when closed. Do not set `autoFocus` manually inside modals — the first focusable element receives focus automatically.
+`Modal` traps focus inside while open and restores it to the element that opened the dialog when closed. Do not set `autoFocus` inside modals: on open, focus goes to the first focusable element, the close button in the header.
 
 ```tsx
 const [open, setOpen] = useState(false);
@@ -103,24 +103,21 @@ const [open, setOpen] = useState(false);
 
 ### Toast
 
-`ToastProvider` uses `aria-live="polite"` for info/success toasts and `aria-live="assertive"` for error/warning toasts. Do not use `assertive` for non-critical messages — it interrupts screen reader announcements mid-sentence.
+`ToastProvider` renders every toast in one `aria-live="polite"` region, whatever the variant, so no toast interrupts
+the screen reader. A message the user must not miss (a failed save, an expired session) belongs in an `Alert`
+(`variant="error"` renders `role="alert"`) or in the field's `error`, not only in a toast.
 
 ```tsx
 const toast = useToast();
-
-// Polite announcement — does not interrupt
 toast.show({ message: 'Profile saved.', variant: 'success' });
-
-// Assertive — interrupts current reading
-toast.show({ message: 'Session expired. Please log in.', variant: 'error' });
 ```
 
 ## Color contrast
 
 Semantic text and background token pairs are designed to meet the 4.5:1 minimum ratio required for normal text (AA). Key pairs:
 
-- `--ds-color-text-default` on `--ds-color-bg-page`: 16.2:1
-- `--ds-color-text-muted` on `--ds-color-bg-surface`: 4.6:1
+- `--ds-color-text-default` on `--ds-color-bg-page`: 17.0:1
+- `--ds-color-text-muted` on `--ds-color-bg-surface`: 4.8:1
 - `--ds-color-text-on-action` on `--ds-color-action-primary` (default blue): 7.2:1 light, 5.1:1 dark
 - `--ds-color-text-action` on `--ds-color-action-primary-subtle` (secondary and ghost button hover): 6.6:1 light, 6.8:1 dark
 
@@ -132,24 +129,18 @@ Use `Heading` with the correct `level` prop to maintain a logical document outli
 
 ```tsx
 // Visually large but semantically h2 in the document outline
-<Heading level={2} size="4xl">Section title</Heading>
+<Heading level={2} size="xl">Section title</Heading>
 ```
 
-Wrap main content areas in landmark elements (`<main>`, `<nav>`, `<aside>`, etc.) so screen reader users can jump between regions. `Navbar` and `SideNav` render a `<nav>` and `Sidebar` renders an `<aside>` automatically.
+Wrap content areas in landmark elements (`<main>`, `<nav>`, `<aside>`, etc.) so screen reader users can jump between regions. `AppShell` renders `<main>` (and `<footer>` for its `footer`), `Navbar` a `<header>` with a `<nav>`, `Sidebar` an `<aside>` with a `<nav>`, and `SideNav` and `Breadcrumb` a `<nav>`.
 
 ## Motion and animation
 
-The design system respects `prefers-reduced-motion`. `Spinner`, transitions, and other animated elements automatically reduce or disable motion when the user has configured their OS to minimize animations. Do not add `transition` or `animation` to your own styles without a matching `prefers-reduced-motion: reduce` media query.
+The stylesheet respects `prefers-reduced-motion`: under `reduce`, it shortens every animation and transition on the page (yours included) to 0.01ms. `Carousel`'s `autoplay` keeps advancing under `reduce` (it pauses only on hover and focus), so leave it off or offer a way to stop it.
 
 ## Testing accessibility in your app
 
-Run the built-in audit locally:
-
-```bash
-npm test   # axe-core runs on every component test
-```
-
-For end-to-end accessibility testing, consider adding [axe-playwright](https://github.com/abhinaba-ghosh/axe-playwright) to your Playwright suite. For manual audits, use the browser extension for [axe DevTools](https://www.deque.com/axe/devtools/) or run a Lighthouse audit in Chrome DevTools (Accessibility section).
+The package's own tests run axe on every component. In your app, run [jest-axe](https://github.com/nickcolley/jest-axe) or a similar check in component tests. For end-to-end accessibility testing, consider adding [axe-playwright](https://github.com/abhinaba-ghosh/axe-playwright) to your Playwright suite. For manual audits, use the browser extension for [axe DevTools](https://www.deque.com/axe/devtools/) or run a Lighthouse audit in Chrome DevTools (Accessibility section).
 
 The most common issues in consumer apps are:
 1. Missing or wrong labels on custom interactive elements

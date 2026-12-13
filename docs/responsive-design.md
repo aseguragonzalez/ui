@@ -11,6 +11,8 @@ The design system uses four breakpoints:
 | `lg` | 1024px | Laptops |
 | `xl` | 1280px | Desktops |
 
+The components switch at `md`: `Sidebar` and `Navbar` change below 768px, and `Grid`'s `cols={{ mobile, tablet, desktop }}` apply from 0, 768px and 1024px.
+
 CSS Custom Properties cannot be used inside `@media` queries, so the breakpoints are reference values only. Use them directly in your CSS:
 
 ```css
@@ -26,57 +28,18 @@ CSS Custom Properties cannot be used inside `@media` queries, so the breakpoints
 }
 ```
 
-## Page layout with Navbar and Sidebar
+## Application shell
 
-`Navbar` and `Sidebar` are designed to compose into a standard application shell. `Sidebar` automatically offsets its top position by `--ds-layout-navbar-height` so the two components never overlap.
+Use `AppShell` with a `Sidebar` and a `Navbar`; it lays them out with CSS grid, so no margins or offsets are needed.
+Below 768px (`md`) both components change:
 
-```tsx
-import { Navbar, Sidebar } from '@aseguragonzalez/ui';
+- `Sidebar` becomes a drawer that only opens through `isMobileOpen`. Share that state with the `Navbar`
+  (`isMobileOpen`/`onMobileOpenChange` on both) so the Navbar's menu button opens it.
+- `Navbar` moves its `items` into its menu and hides `actions`; put mobile actions in the Sidebar's `footer`, or, without a Sidebar, add them to `items` on mobile (`examples/layout/site-navbar.tsx`).
 
-function AppShell({ children }: { children: React.ReactNode }) {
-  const [collapsed, setCollapsed] = useState(false);
-
-  return (
-    <>
-      <Navbar
-        logo={<Logo />}
-        actions={<Avatar name="Jane Smith" />}
-      />
-      <Sidebar
-        collapsed={collapsed}
-        onCollapse={() => setCollapsed(c => !c)}
-        nav={<SidebarNav />}
-        footer={<UserMenu />}
-      />
-      <main style={{
-        marginLeft: collapsed
-          ? 'var(--ds-layout-sidebar-width-collapsed)'
-          : 'var(--ds-layout-sidebar-width)',
-        marginTop: 'var(--ds-layout-navbar-height)',
-        padding: 'var(--ds-space-6)',
-      }}>
-        {children}
-      </main>
-    </>
-  );
-}
-```
-
-### Mobile: hiding the Sidebar
-
-On small screens, the Sidebar typically becomes a drawer or is hidden behind a hamburger menu. Drive this with a media query and a state flag:
-
-```tsx
-const [mobileOpen, setMobileOpen] = useState(false);
-const isMobile = useMediaQuery('(max-width: 767px)');
-
-<Sidebar
-  collapsed={isMobile ? !mobileOpen : collapsed}
-  style={isMobile && !mobileOpen ? { transform: 'translateX(-100%)' } : undefined}
-/>
-```
-
-Alternatively, render no Sidebar on mobile and move navigation into the Navbar's actions slot.
+[Layout and navigation](patterns/layout.md) and [`examples/layout/app-shell.tsx`](examples/layout/app-shell.tsx)
+show the wiring. For section navigation inside a page, `SideNav` with `layout="list"` renders a full-width index
+for mobile.
 
 ## Structural layout tokens
 
@@ -94,25 +57,9 @@ Any component or layout rule that references these tokens will update automatica
 
 ## DataTable on small screens
 
-`DataTable` renders a standard `<table>`. On narrow viewports, wide tables overflow horizontally. Wrap the table in a scrollable container:
-
-```tsx
-<div style={{ overflowX: 'auto' }}>
-  <DataTable columns={columns} data={rows} />
-</div>
-```
-
-For mobile-first designs, consider showing fewer columns at smaller breakpoints by hiding non-essential columns via CSS:
-
-```css
-@media (max-width: 767px) {
-  .col-secondary {
-    display: none;
-  }
-}
-```
-
-Pass the class name via the column definition's `headerClassName` / `cellClassName` props.
+`DataTable` wraps its `<table>` in a container that scrolls horizontally, so a wide table doesn't widen the page.
+Columns have no class or visibility option; to show fewer columns on small screens, pass a different `columns`
+array based on a media query.
 
 ## Responsive typography
 
@@ -124,27 +71,30 @@ The design system's font size tokens are fixed values (not fluid/clamp). For pag
 }
 ```
 
-Use `Heading` with the `size` prop to visually scale headings without changing their semantic level:
+Use `Heading`'s `size` (`'xl' | 'lg' | 'md' | 'sm' | 'xs'`) to change a heading's visual size without changing its
+level:
 
 ```tsx
-// Large heading on desktop, medium on mobile
-<Heading level={1} size={isMobile ? '2xl' : '4xl'}>
+<Heading level={1} size={isMobile ? 'lg' : 'xl'}>
   Dashboard
 </Heading>
 ```
 
 ## Touch targets
 
-All interactive elements (buttons, checkboxes, toggles, radio buttons) have a minimum height of 44px to meet the WCAG 2.5.5 target size guideline. Do not reduce their size on mobile through CSS overrides.
+`Button` is 32px tall at `size="sm"`, 40px at `md` and 48px at `lg`; checkboxes, radios and toggles are smaller than
+that and rely on their label, which is part of the click target. For primary actions on touch screens prefer
+`size="lg"` (WCAG 2.5.5 asks for 44px).
 
 ## Charts on small screens
 
-Chart components (`BarChart`, `LineChart`, `DonutChart`, `RadarChart`, `ScatterPlot`) are SVG-based and scale to their container's width. Place them in a container with a `min-width` to prevent them from becoming too small to read:
+Chart components (`BarChart`, `LineChart`, `DonutChart`, `RadarChart`, `ScatterPlot`) are SVG-based and scale to their container's width (`DonutChart` up to 200px). Their text scales with them, so give them a container that doesn't get too narrow, for example a `Grid` with one column on mobile:
 
 ```tsx
-<div style={{ minWidth: '320px', overflowX: 'auto' }}>
-  <BarChart data={data} />
-</div>
+<Grid cols={{ mobile: 1, tablet: 2 }} gap={6}>
+  <BarChart title="Sign-ups per month" series={series} />
+  <LineChart title="Active users" series={activeUsers} />
+</Grid>
 ```
 
 On very narrow screens, consider rendering a summary table as a fallback instead of a chart.

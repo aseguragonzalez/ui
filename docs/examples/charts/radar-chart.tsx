@@ -1,6 +1,6 @@
 import { RadarChart, type RadarSeries } from '@aseguragonzalez/ui';
 
-const AXES = ['Velocidad', 'Fiabilidad', 'Escalabilidad', 'Seguridad', 'Coste', 'Soporte'];
+const AXES = ['Speed', 'Reliability', 'Scalability', 'Security', 'Cost', 'Support'];
 
 const SERIES: RadarSeries[] = [
   {
@@ -18,11 +18,10 @@ const SERIES: RadarSeries[] = [
 export function PlanComparisonChart() {
   return (
     <RadarChart
-      title="Comparativa de planes — Pro vs. Enterprise"
+      title="Plan comparison: Pro and Enterprise"
       axes={AXES}
       series={SERIES}
       maxValue={100}
-      style={{ width: '100%', maxWidth: 400 }}
     />
   );
 }
