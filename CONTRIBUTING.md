@@ -87,13 +87,7 @@ Replace <Button variant="outline"> with <Button variant="ghost">.
 
 ## Versioning
 
-This project follows [Semantic Versioning](https://semver.org):
-
-- **Patch** (`0.x.Y`) — bug fixes with no API change
-- **Minor** (`0.X.0`) — new components or props, backwards-compatible
-- **Major** (`X.0.0`) — breaking changes
-
-Releases are created by maintainers. Do not bump the version in `package.json` in your PR.
+This project follows [Semantic Versioning](https://semver.org). Releases are automatic: on every push to `main`, [semantic-release](https://semantic-release.gitbook.io) reads the squashed commit titles and publishes to npm when they include a `feat` (minor), `fix` or `perf` (patch) or a breaking change (major); `chore:`, `docs:` and dependency `fix(deps)` titles publish nothing (`.releaserc.json`). Do not bump the version in `package.json` in your PR.
 
 ## Code of conduct
 
