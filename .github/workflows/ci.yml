@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
 
 permissions:
@@ -15,12 +16,14 @@ concurrency:
 
 jobs:
   quality:
+    if: ${{ !github.event.pull_request.draft }}
     uses: ./.github/workflows/quality.yml
     permissions:
       contents: read
 
   storybook:
-    name: Storybook browser tests
+    if: ${{ !github.event.pull_request.draft }}
+    name: ${{ github.event.pull_request.draft && 'Storybook browser tests (draft)' || 'Storybook browser tests' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
