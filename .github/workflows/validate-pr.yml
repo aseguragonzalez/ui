@@ -7,13 +7,15 @@ on:
       - edited
       - synchronize
       - reopened
+      - ready_for_review
 
 permissions:
   pull-requests: read
 
 jobs:
   validate:
-    name: Conventional Commits
+    if: ${{ !github.event.pull_request.draft }}
+    name: ${{ github.event.pull_request.draft && 'Conventional Commits (draft)' || 'Conventional Commits' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
