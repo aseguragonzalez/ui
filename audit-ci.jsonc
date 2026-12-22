@@ -12,5 +12,10 @@
     "*|*>@semantic-release/npm>npm>tar",
     // audit-ci also reports some of these paths with a trailing ">".
     "*|*>@semantic-release/npm>npm>tar>",
+    // promzard GHSA-fc4x-77cm-c82f (code injection through `npm init` context property names), bundled inside npm
+    // via init-package-json: no promzard release fixes it (<= 4.0.0, the latest), and a bundled dependency can't be
+    // overridden. semantic-release never runs `npm init`. Review by 2027-03-22; remove once npm bundles a promzard
+    // newer than 4.0.0.
+    "GHSA-fc4x-77cm-c82f|*>@semantic-release/npm>npm>init-package-json>promzard",
   ],
 }
