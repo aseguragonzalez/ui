@@ -5,7 +5,7 @@ responsibilities and how to add a primitive or composite are in [docs/contributi
 
 ## Development environment
 
-Run everything inside the devcontainer (`devcontainer exec --workspace-folder . npm run <script>`): it pins Node 22,
+Run everything inside the devcontainer (`devcontainer exec --workspace-folder . npm run <script>`): it pins Node 26,
 the major CI uses, and ships the Playwright Chromium that `test:storybook` needs; the host's Node can drift and break
 `engines`. The devcontainer publishes host port 6006 (Storybook), so only one ui container can run at a time across
 worktrees.
