@@ -37,7 +37,9 @@ dismiss(id);
 - `duration`: ms before it closes, default `5000`; `0` keeps it until `dismiss(id)` or the user closes it. The timer
   pauses while the toast is hovered or focused.
 - `ToastProvider` props: `maxToasts` (default 5; the oldest is dropped), `dismissLabel` (default
-  `'Close notification'`) and `regionLabel` (default `'Notifications'`).
+  `'Close notification'`), `regionLabel` (default `'Notifications'`) and `offsetBottom`.
+- Toasts stack at the bottom right, above the device's bottom safe area. `offsetBottom` (a CSS length, default
+  `var(--ds-space-5)`) lifts them, e.g. above a floating button: `<ToastProvider offsetBottom="5.25rem">`.
 
 Toasts render through a portal in a single `aria-live="polite"` region, whatever their variant: an error toast does
 not interrupt the screen reader. Use an `Alert` for an error the user must not miss.

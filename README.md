@@ -75,7 +75,7 @@ function ContactForm() {
 
 ## What's included
 
-**Primitives** — atomic wrappers around HTML5 elements: `Button`, `TextInput`, `Checkbox`, `Select`, `Toggle`, `Heading`, `Text`, `Label`, `Alert`, `Badge`, `Spinner`, `ProgressBar`, `Tabs`, `Tooltip`, `Modal`, `Toast`, and more.
+**Primitives** — atomic wrappers around HTML5 elements: `Button`, `TextInput`, `Checkbox`, `Select`, `Toggle`, `Heading`, `Text`, `Label`, `Alert`, `Badge`, `Spinner`, `ProgressBar`, `Tabs`, `Tooltip`, `Modal`, `Sheet`, `IconButton`, `Toast`, and more.
 
 **Composites** — primitives combined with `Label`, `Hint`, and `ErrorMessage` for complete, accessible form fields: `TextField`, `TextAreaField`, `CheckboxField`, `CheckboxGroup`, `SelectField`, `RadioGroup`, `ToggleField`, `PasswordField`, `DateField`, and more.
 

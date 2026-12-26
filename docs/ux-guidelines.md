@@ -162,6 +162,9 @@ Use `Tooltip` for supplementary information that is not critical to completing t
   <Button variant="ghost" size="sm" aria-label="About the page title">?</Button>
 </Tooltip>
 
+// Icon-only buttons: IconButton requires the label and can show it as the tooltip
+<IconButton icon={<TrashIcon />} label="Delete row" tooltip />
+
 // Bad — required for the user to understand what to do
 <Tooltip content="Enter your 6-digit verification code">
   <TextInput aria-label="Verification code" />

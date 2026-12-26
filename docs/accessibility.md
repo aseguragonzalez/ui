@@ -75,6 +75,7 @@ All interactive components support full keyboard navigation:
 | `Button`, form inputs | `Tab` / `Shift+Tab` to move focus |
 | `Tabs` | `Arrow Left` / `Arrow Right` to move between tabs, `Home` / `End` for the first and last, `Tab` to enter the panel |
 | `Modal` | Focus is trapped inside; `Escape` closes; focus returns to the trigger on close |
+| `Sheet` | Non-modal: `Tab` moves freely between the page and the sheet, `Escape` closes while focus is inside; `modal` traps focus like `Modal`. Focus returns to the trigger on close |
 | `Tooltip` | Appears on focus and hover of its child, which must be focusable; does not trap focus |
 | `Select` | Native browser keyboard support (arrow keys, type to jump) |
 | `RadioGroup` | Arrow keys to move the selection (native radio buttons) |
@@ -99,6 +100,23 @@ const [open, setOpen] = useState(false);
     <Button variant="primary">Save</Button>
   </ModalFooter>
 </Modal>
+```
+
+### Sheet
+
+`Sheet` renders `role="dialog"` named by its `title`, with `aria-modal="true"` only when `modal`. On open, focus goes
+to `initialFocusRef` (e.g. the message box of a chat panel) or to the first focusable element; on close it returns
+to the element that opened the sheet, unless the user had already moved the focus to the page.
+
+### Icon-only buttons
+
+A button with no visible text needs an accessible name. `IconButton` makes it required (`label`, rendered as
+`aria-label`) and hides the icon from assistive technology. `tooltip` shows the label, or other short content such
+as a keyboard shortcut, on hover and focus; it describes the button and never replaces `label`.
+
+```tsx
+<IconButton icon={<CloseIcon />} label="Close panel" />
+<IconButton icon={<SendIcon />} label="Send" variant="primary" tooltip="Send (Enter)" />
 ```
 
 ### Toast

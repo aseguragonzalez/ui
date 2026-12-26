@@ -1,0 +1,24 @@
+/* Square on top of Button's own classes: the same heights, no horizontal padding. */
+.iconButton {
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.sm {
+  width: 2rem;
+}
+
+.md {
+  width: 2.5rem;
+}
+
+.lg {
+  width: 3rem;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}

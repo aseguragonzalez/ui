@@ -10,6 +10,9 @@ import './styles.css';
 export { Button } from './primitives/Button/Button';
 export type { ButtonProps, ButtonVariant, ButtonSize } from './primitives/Button/Button';
 
+export { IconButton } from './primitives/IconButton/IconButton';
+export type { IconButtonProps } from './primitives/IconButton/IconButton';
+
 export { TextInput } from './primitives/TextInput/TextInput';
 export type { TextInputProps, TextInputSize } from './primitives/TextInput/TextInput';
 
@@ -84,6 +87,9 @@ export type { TooltipProps, TooltipPlacement } from './primitives/Tooltip/Toolti
 
 export { Modal, ModalBody, ModalFooter } from './primitives/Modal/Modal';
 export type { ModalProps, ModalBodyProps, ModalFooterProps, ModalSize } from './primitives/Modal/Modal';
+
+export { Sheet } from './primitives/Sheet/Sheet';
+export type { SheetProps, SheetSide } from './primitives/Sheet/Sheet';
 
 export { ToastProvider, useToast } from './primitives/Toast/Toast';
 export type { ToastProviderProps, ToastOptions, ToastItem, ToastVariant } from './primitives/Toast/Toast';
