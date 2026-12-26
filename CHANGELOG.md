@@ -1,3 +1,9 @@
+# [1.10.0](https://github.com/aseguragonzalez/ui/compare/v1.9.1...v1.10.0) (2026-12-26)
+
+### Features
+
+* add Sheet and IconButton, and a bottom offset for ToastProvider ([#298](https://github.com/aseguragonzalez/ui/issues/298)) ([1df5aa4](https://github.com/aseguragonzalez/ui/commit/1df5aa4bb0ada2cbc7c4b7bb65bd4d1642c244da)), closes [#297](https://github.com/aseguragonzalez/ui/issues/297)
+
 ## [1.9.1](https://github.com/aseguragonzalez/ui/compare/v1.9.0...v1.9.1) (2026-12-13)
 
 
