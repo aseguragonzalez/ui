@@ -82,7 +82,7 @@ level:
 
 ## Touch targets
 
-`Button` is 32px tall at `size="sm"`, 40px at `md` and 48px at `lg`; checkboxes, radios and toggles are smaller than
+`Button` is 32px tall at `size="sm"`, 40px at `md` and 48px at `lg` (`IconButton` is the same size, square); checkboxes, radios and toggles are smaller than
 that and rely on their label, which is part of the click target. For primary actions on touch screens prefer
 `size="lg"` (WCAG 2.5.5 asks for 44px).
 

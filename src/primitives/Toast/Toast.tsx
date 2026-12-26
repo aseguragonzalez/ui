@@ -104,6 +104,11 @@ export interface ToastProviderProps {
   dismissLabel?: string;
   /** Accessible name of the notifications region. Default: `'Notifications'`. */
   regionLabel?: string;
+  /**
+   * CSS length between the bottom of the viewport and the toasts, e.g. to lift them above a floating button. The
+   * device's bottom safe area is added to it. Default: `var(--ds-space-5)`.
+   */
+  offsetBottom?: string;
 }
 
 export function ToastProvider({
@@ -111,6 +116,7 @@ export function ToastProvider({
   maxToasts = 5,
   dismissLabel = 'Close notification',
   regionLabel = 'Notifications',
+  offsetBottom,
 }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
@@ -189,6 +195,7 @@ export function ToastProvider({
         <div
           role="region"
           className={styles.region}
+          style={offsetBottom === undefined ? undefined : ({ '--ds-toast-offset-bottom': offsetBottom } as React.CSSProperties)}
           aria-label={regionLabel}
           aria-live="polite"
           aria-atomic="false"

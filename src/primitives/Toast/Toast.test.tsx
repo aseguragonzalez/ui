@@ -69,6 +69,18 @@ describe('Toast / ToastProvider', () => {
       expect(screen.getByRole('region', { name: 'Notifications' })).toBeInTheDocument();
     });
 
+    it('keeps the default bottom offset when offsetBottom is not set', () => {
+      render(<ToastProvider><div /></ToastProvider>);
+      const region = screen.getByRole('region', { name: 'Notifications' });
+      expect(region.style.getPropertyValue('--ds-toast-offset-bottom')).toBe('');
+    });
+
+    it('lifts the region by offsetBottom', () => {
+      render(<ToastProvider offsetBottom="5.25rem"><div /></ToastProvider>);
+      const region = screen.getByRole('region', { name: 'Notifications' });
+      expect(region.style.getPropertyValue('--ds-toast-offset-bottom')).toBe('5.25rem');
+    });
+
     it('shows a toast after show() is called', () => {
       render(<TestHarness message="Toast visible" />);
       click('Mostrar toast');

@@ -1,6 +1,8 @@
 .region {
   position: fixed;
-  bottom: var(--ds-space-5);
+  /* ToastProvider's offsetBottom overrides it inline; the device's bottom safe area is always added. */
+  --ds-toast-offset-bottom: var(--ds-space-5);
+  bottom: calc(var(--ds-toast-offset-bottom) + env(safe-area-inset-bottom, 0px));
   right: var(--ds-space-5);
   z-index: var(--ds-z-toast);
   display: flex;

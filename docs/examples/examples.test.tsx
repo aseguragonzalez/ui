@@ -22,6 +22,7 @@ import { ExportButton, Providers, SaveSettingsButton } from './feedback/toast-us
 import { InviteUserForm } from './forms/form-basic';
 import { RegisterForm } from './forms/form-complete';
 import { AppLayout } from './layout/app-shell';
+import { HelpPanel, Providers as SidePanelProviders } from './layout/side-panel';
 import { SiteLayout } from './layout/site-navbar';
 
 beforeAll(() => {
@@ -55,6 +56,7 @@ const examples: [string, ReactElement][] = [
   ['register form', <RegisterForm onRegister={() => {}} />],
   ['app layout', <AppLayout pathname="/users" onSignOut={() => {}}><p>Users</p></AppLayout>],
   ['site layout', <SiteLayout><p>Docs</p></SiteLayout>],
+  ['side panel launcher', <SidePanelProviders><HelpPanel onOpenFullPage={() => {}} /></SidePanelProviders>],
 ];
 
 describe('docs/examples', () => {
@@ -91,5 +93,18 @@ describe('docs/examples', () => {
     render(<AppLayout pathname="/users" onSignOut={() => {}}><p>Users</p></AppLayout>);
     const nav = screen.getByRole('navigation', { name: 'Main navigation' });
     expect(within(nav).getByRole('link', { name: 'Users' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('side panel opens beside the page, focuses the question and gives the focus back on Escape', async () => {
+    render(<SidePanelProviders><HelpPanel onOpenFullPage={() => {}} /></SidePanelProviders>);
+    const launcher = screen.getByRole('button', { name: 'Help' });
+    await userEvent.click(launcher);
+    const panel = screen.getByRole('dialog', { name: 'Help' });
+    expect(panel).not.toHaveAttribute('aria-modal');
+    expect(screen.getByRole('textbox', { name: 'Your question' })).toHaveFocus();
+    expect(await axe(document.body)).toHaveNoViolations();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(launcher).toHaveFocus();
   });
 });
